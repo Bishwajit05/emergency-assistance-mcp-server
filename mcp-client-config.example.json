@@ -1,0 +1,19 @@
+{
+  "mcpServers": {
+    "cb-grants-case-worker": {
+      "command": "node",
+      "args": ["/ABSOLUTE/PATH/TO/server/dist/server.js"],
+      "env": { "CB_STAFF_ID": "cb_cw_ana", "CB_DB_PATH": "/ABSOLUTE/PATH/TO/server/data/grants.db" }
+    },
+    "cb-grants-program-manager": {
+      "command": "node",
+      "args": ["/ABSOLUTE/PATH/TO/server/dist/server.js"],
+      "env": { "CB_STAFF_ID": "cb_pm_ben", "CB_DB_PATH": "/ABSOLUTE/PATH/TO/server/data/grants.db" }
+    },
+    "cb-grants-finance": {
+      "command": "node",
+      "args": ["/ABSOLUTE/PATH/TO/server/dist/server.js"],
+      "env": { "CB_STAFF_ID": "cb_fin_cara", "CB_DB_PATH": "/ABSOLUTE/PATH/TO/server/data/grants.db" }
+    }
+  }
+}
