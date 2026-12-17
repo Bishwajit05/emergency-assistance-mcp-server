@@ -1,0 +1,32 @@
+{
+  "name": "community-bridge-grants-mcp",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Headless stdio MCP server for Community Bridge emergency assistance grants (Bonterra take-home)",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "bin": {
+    "cb-grants-mcp": "dist/server.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "reset": "node dist/reset.js",
+    "start": "node dist/server.js",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "npm run build && vitest run",
+    "demo": "npm run build && node demo/demo.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "better-sqlite3": "13.2.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "9.6.0",
+    "@types/node": "22.20.8",
+    "typescript": "5.9.3",
+    "vitest": "4.1.12"
+  }
+}
