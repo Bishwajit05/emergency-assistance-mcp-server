@@ -31,6 +31,15 @@ npm run demo                      # reset a demo DB, then create -> approve -> p
 
 Seeded funds and participants are listed in spec §5.3.
 
+## Key decisions
+- **Balances are calculated, not stored.** Committed, paid and available come from the request rows, so they cannot drift (spec §4.3).
+- **Approvals lock before reading.** Two server processes cannot spend the same money (details below).
+- **Identity comes from server configuration, never from tool arguments.** An AI client cannot choose its own role (spec §6).
+- **Other nonprofits' records return `NOT_FOUND`.** The server does not reveal that they exist (A-8).
+- **Money is integer cents.** This avoids rounding errors.
+
+Assumptions are in spec §11, open questions in §12, and limitations in [AI_USAGE.md](AI_USAGE.md).
+
 ## How competing approvals are handled
 Approval runs in a `BEGIN IMMEDIATE` transaction, which takes SQLite's write lock before reading. Available funds are computed inside that transaction, and the update applies only if the request is still `pending`. A competing server process waits up to 5 s for the lock, then sees the first approval's commitment.
 
